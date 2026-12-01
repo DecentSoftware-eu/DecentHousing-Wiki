@@ -56,7 +56,7 @@ browser-menu:
     #   icon: (Optional) Icon material name (e.g. SLIME_BALL) or base64:<texture> for player head.
     #   online-only: Whether to only show plots with players currently online (true/false).
     #   tags: List of required plot tags (e.g. ['fun']). Set to [] or omit for any tag.
-    #   sort-by: Sorting algorithm to use. Valid options: trending, newest, most_votes.
+    #   sort-by: Sorting algorithm to use. Valid options: trending, newest, most_votes, recently_visited.
     #   visibility: (Optional) Plot visibility filter. Valid options: PUBLIC, BYPASS. Default: PUBLIC.
     filters:
       online:
@@ -107,7 +107,7 @@ browser-menu:
   # Settings for the 'channel' layout
   channel:
     # Channels displayed row-by-row in the channel menu.
-    # Supported: online, trending, most_votes, newest, or tag:<tag_id>
+    # Supported: online, trending, most_votes, newest, recently_visited, or tag:<tag_id>
     channel-placements:
       - online
       - trending
@@ -125,7 +125,7 @@ browser-menu:
 | `container.filter-order` | List | `[online, trending, newest]` | Cycling order of filters available in the browser menu switcher. References declared filter keys. If `default-active` is unset, the first filter in this list is active on open. |
 | `container.browser-filters.default-active` | String | `online` | Key of the default active filter on first load. References any filter key from `filters`. |
 | `container.browser-filters.default-custom-filters` | List | `[fun]` | List of filter keys from `filters` automatically populated into players' custom filter lists on first open. |
-| `channel.channel-placements` | List | - | Ordered list of channels displayed in channel mode (`online`, `trending`, `most_votes`, `newest`, or `tag:<tag_id>`). |
+| `channel.channel-placements` | List | - | Ordered list of channels displayed in channel mode (`online`, `trending`, `most_votes`, `newest`, `recently_visited`, or `tag:<tag_id>`). |
 
 ### Filter Declaration Attributes (`container.filters.<key>`)
 
@@ -137,7 +137,7 @@ Each filter declared under `container.filters` can be configured with the follow
 | `icon` | String | `WRITABLE_BOOK` | Item material name (e.g. `SLIME_BALL`) or base64 skull value (`base64:<texture>`). |
 | `online-only` | Boolean | `false` | When `true`, only plots with at least one online player are shown. |
 | `tags` | List | `[]` | List of required plot [Tags](tag.md) (e.g. `['fun', 'parkour']`). An empty list `[]` allows any tag. |
-| `sort-by` | String | `trending` | Sorting algorithm used for the filter. Supported: `trending`, `newest`, `most_votes`. |
+| `sort-by` | String | `trending` | Sorting algorithm used for the filter. Supported: `trending`, `newest`, `most_votes`, `recently_visited`. |
 | `visibility` | String | `PUBLIC` | Visibility requirement. Supported: `PUBLIC` (public plots only), `BYPASS` (includes private/unlisted plots; requires `housing.admin.browser` permission). |
 
 ### Sorting Algorithms (`sort-by`)
@@ -147,6 +147,7 @@ Each filter declared under `container.filters` can be configured with the follow
 | `trending` | Ranks plots based on recent activity, active players, and recent votes. |
 | `most_votes` | Sorts plots by total all-time valid votes received. |
 | `newest` | Sorts plots chronologically from newest to oldest based on creation date. |
+| `recently_visited` | Shows plots the player has recently visited, ordered from most recent visit to oldest. |
 
 ### Channel Mode Types (`channel.channel-placements`)
 
@@ -156,6 +157,7 @@ Each filter declared under `container.filters` can be configured with the follow
 | `trending` | Ranks plots based on recent player activity and votes. |
 | `most_votes` | Sorts plots by total votes received. |
 | `newest` | Shows the most recently created plots. |
+| `recently_visited` | Shows plots that the player has recently visited. |
 | `tag:<tag_id>` | Displays plots that have the specified [Tag](tag.md) assigned (e.g. `tag:fun`, `tag:featured`). |
 
 ## Commands
