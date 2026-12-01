@@ -62,27 +62,35 @@ For installing docker, we recommend the [official Docker installation guide](htt
 Housing's infrastructure is powered by Kubernetes, which dramatically simplifies the complexity and
 provides some tools under the hood that automatically manage processes like leaderboard auto-refreshing for you.
 
-**Install Kubernetes**
+**Install Kubernetes (K3s)**
 
-For production, we recommend **MicroK8s**, which is a lightweight, very easy-to-install Kubernetes distribution.
-
-→ Installation guide: [here](https://canonical.com/microk8s#install-microk8s).
-
-> Note: You **don't need to enable any addons** from the MicroK8s installation guide.
-
-**Remap kubectl command**
-
-If you've installed MicroK8s, you'll need to remap the `microk8s kubectl` command to `kubectl`.
+For production, we recommend **K3s**, which is a lightweight, stable, and easy-to-install Kubernetes distribution.
 
 ```bash
-sudo snap alias microk8s.kubectl kubectl
+curl -sfL https://get.k3s.io | sh -s - --disable=traefik
 ```
 
-Alternative: Remap using classic aliases:
+→ Official installation guide: [here](https://docs.k3s.io/quick-start).
+
+> Note: `--disable=traefik` prevents K3s's built-in Traefik proxy from occupying ports `80` and `443` (used by Nginx in the standard setup). If you plan to expose services via Kubernetes Ingress instead of Nginx, you can omit this flag.
+>
+> ⚠️ We do **not** recommend using MicroK8s when running alongside Docker Compose on the same machine, as it can cause unexpected restarts.
+
+**Configure kubeconfig for `kubectl` and `helm`**
+
+K3s includes `kubectl` out of the box, but stores its cluster configuration at `/etc/rancher/k3s/k3s.yaml`. Copy it to `~/.kube/config` so that both `kubectl` and `helm` can access your cluster automatically:
 
 ```bash
-echo "alias kubectl='microk8s kubectl'" >> ~/.bashrc
-source ~/.bashrc
+mkdir -p ~/.kube
+sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
+sudo chown "$(id -u):$(id -g)" ~/.kube/config
+chmod 600 ~/.kube/config
+```
+
+Verify that your node is running and `Ready`:
+
+```bash
+kubectl get nodes
 ```
 
 ---
