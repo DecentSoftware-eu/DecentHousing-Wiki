@@ -1,16 +1,21 @@
 ---
-title: '/housing admin reload config'
-description: 'Reloads the configuration'
+title: '/housing admin reload'
+description: 'Reloads system components'
 ---
 
-The `admin reload config` subcommand reloads the configuration values from the disk.
+The `admin reload` subcommand allows administrators to reload system components across the network.
 
 ## Syntax
 
 ```
-/housing admin reload config
+/housing admin reload lang
 ```
+
+## Subcommands
+
+### `lang`
+Reloads language files and message configurations from the storage source across all servers connected to the network.
 
 ## Permissions
 
-- `housing.command.admin.reload.config`
+- `housing.command.admin.reload.lang`

@@ -46,7 +46,6 @@ These are the main housing commands used to browse plots, manage player profiles
 - [`/housing plot join`](housing/plot-join.md) - Joins a plot.
 - [`/housing plot copy-id`](housing/plot-copy-id.md) - Copies a plot ID.
 - [`/housing callback`](housing/callback.md) - Internal callback executor.
-- [`/housing changelog`](housing/changelog.md) - Opens the changelog menu.
 - [`/housing dynamic execute`](housing/dynamic.md) - Executes a dynamic command.
 - [`/housing top`](housing/top.md) - Opens leaderboards or lists top players.
 - [`/housing hub`](housing/hub.md) - Sends you to the hub server.
@@ -60,4 +59,5 @@ These are the main housing commands used to browse plots, manage player profiles
 - [`/housing admin plot`](housing/admin/plot.md) - Plot administration.
 - [`/housing admin economy`](housing/admin/economy.md) - Economy administration.
 - [`/housing admin tags`](housing/admin/tags.md) - Tag administration.
+- [`/housing admin reload`](housing/admin/reload.md) - System reload commands.
 - [`/housing admin version`](housing/version.md) - Alias for the `/housing version` command.

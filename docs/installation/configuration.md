@@ -11,6 +11,9 @@ to understand how to apply different changes.
 Some features are configurable via in-game commands. In that case it's quite simple, **all changes are applied immediately**,
 so you usually don't need to do anything else. Please refer to [Commands](../commands) for list of all available commands.
 
+Also, **take a look at [/housing admin reload](../commands/housing/admin/reload.md) command reference** for
+reloading configuration files without restarting servers.
+
 ## Changing .global files
 
 .global files are shared across whole housing infrastructure. They are located in your MinIO dashboard. After configuring them, 
