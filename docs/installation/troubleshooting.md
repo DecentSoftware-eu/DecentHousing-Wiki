@@ -7,9 +7,32 @@ description: Common mistakes and troubleshooting steps for DecentHousing
 
 This section shows some basic troubleshooting steps you may need.
 
+### Invalid license key
+
+If you see an "INVALID LICENSE KEY" error in the API server logs ([How to see API logs](#viewing-logs-from-the-api-server)), it means that your license key is either
+misconfigured or has expired.
+
+You may need to generate a new one from the dashboard on our store [Click here](https://store.decentsoftware.eu/profile?tab=licenses)
+and update it in your `values-produced.yaml` file:
+
+```
+secrets:
+  api:
+    licenseKey: "YOUR_NEW_LICENSE_KEY"
+```
+
+Follow the [Changing configuration provided in the wizard](configuration.md#changing-configuration-provided-in-the-wizard) guide.
+
 ### Viewing logs from plot servers
 
 If your plot servers fail to start, players cannot connect, or you want to check for plugin errors, you can view the server console logs using the `manage.sh` script in the `chart/` folder:
+
+### Viewing logs from the api server
+
+If your API server fails to start, you can view the api logs using the `housingctl` script:
+```bash
+./housingctl logs api
+```
 
 ```bash
 cd chart/
@@ -34,7 +57,7 @@ If a plot server crashed or restarted and you want to see what happened, you can
 ./manage.sh view-logs plot --previous
 ```
 
-## Common mistakes
+## Common issues
 
 This section covers the most common mistakes and troubleshooting steps you may need.
 
@@ -65,3 +88,32 @@ controller:
     nodeExternalAddressMappings:
       ds1: "123.456.789.123"   # <- Change this to the correct (accessible from proxy) IP address of your machine
 ```
+
+### Lobby plugin cannot connect to the API server / prints random errors
+
+The DecentHousing API server that is running on your cluster, may be down.
+
+To see if the API server is running, run this command on your machine:
+
+```bash
+kubectl get pods -n housing # "housing" is your namespace that you set up in the setup wizard
+```
+
+Find a row starting with `housing-api`. If there is a status of `Running`, the API server is running.
+
+In that case, you probably have misconfigured the API server address in your lobby plugin `config.yml` file.
+
+If the API is not running, refer to the [API server is not running / crashed](#api-server-is-not-running--crashed) section.
+
+### API server is not running / crashed
+
+To see if your API server is running, refer to the [Lobby plugin cannot connect to the API server / prints random errors](#lobby-plugin-cannot-connect-to-the-api-server--prints-random-errors) section above.
+
+If your API server is not running, you can try to view its logs using this command:
+
+```bash
+./housingctl logs api
+```
+
+If there is an "INVALID LICENSE KEY" error, you might have misconfigured your license key or it has
+expired. Refer to the [Invalid license key](#invalid-license-key) section.
