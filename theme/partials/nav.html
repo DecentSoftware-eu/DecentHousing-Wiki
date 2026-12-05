@@ -80,6 +80,8 @@
         <li class="sidebar-section-header">Documentation</li>
       {% elif "addon" in title %}
         <li class="sidebar-section-header">Ecosystem &amp; Guides</li>
+      {% elif "api" in title %}
+        <li class="sidebar-section-header">Developer Guides</li>
       {% endif %}
       {% set path = "__nav_" ~ loop.index %}
       {{ item.render(nav_item, path, 1) }}
