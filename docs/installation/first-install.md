@@ -15,13 +15,15 @@ Before you can use DecentHousing, ensure you have the following:
 - **Kubernetes** v1.28+ (Installation down below)
 - **Helm** v3.17+ (Installation down below)
 
-Recommended specs for a smooth production experience on **one node**:
+Example specs for a production experience on **one machine**:
 
-| Component | Minimum (not really smooth) | Recommended (~50-player codebase) |
-|-----------|-----------------------------|-----------------------------------|
-| RAM       | 16GB                        | 32GB+                             |
-| CPU       | Ryzen 7 8700G               | Ryzen 9 5950X                     |
-| Storage   | 10GB SSD                    | 50GB NVMe                         |
+| Component | Minimum (~15-player base) | Recommended (~150-player base) |
+|-----------|---------------------------|--------------------------------|
+| RAM       | 8GB                       | 32GB+                          |
+| CPU       | Ryzen 7 8700G             | Ryzen 9 5950X                  |
+| Storage   | 5GB SSD                   | 50GB NVMe                      |
+
+> **Info:** The player base numbers are estimates for Housing only.
 
 Please note that the recommended specs are likely to be increased when you gain more players. For instructions on
 how to scale to multiple nodes, please refer to the [Scaling Guide](scaling/index.md).
