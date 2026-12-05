@@ -17,7 +17,7 @@ Before you can use DecentHousing, ensure you have the following:
 
 Example specs for a production experience on **one machine**:
 
-| Component | Minimum (~15-player base) | Recommended (~150-player base) |
+| Component | Minimum (~15-player base) | Recommended (~100-player base) |
 |-----------|---------------------------|--------------------------------|
 | RAM       | 8GB                       | 32GB+                          |
 | CPU       | Ryzen 7 8700G             | Ryzen 9 5950X                  |
