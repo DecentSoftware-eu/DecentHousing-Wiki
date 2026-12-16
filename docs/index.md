@@ -10,7 +10,7 @@ DecentHousing is a highly advanced creative game mode for Minecraft servers whic
 <iframe
   width="560"
   height="315"
-  src="https://www.youtube.com/embed/gZXsvEB4gIY"
+  src="https://www.youtube.com/embed/PuPRtDxPhjU"
   title="DecentHousing Showcase"
   frameborder="0"
   allowfullscreen>

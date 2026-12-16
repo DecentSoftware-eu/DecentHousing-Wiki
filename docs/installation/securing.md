@@ -12,6 +12,10 @@ between your servers. We won't take any responsibility for your misconfigured in
 
 > Tip: If you run `./housingctl describe` command on your machine, you can see all exposed ports.
 
+### Followed our installation guide?
+
+If you are using k3s (following our tutorial), refer also to their [k3s security guide](https://docs.k3s.io/security).
+
 ## Some useful resources
 
 - [Kubernetes NodePort and iptables rules](https://ronaknathani.com/blog/2020/07/kubernetes-nodeport-and-iptables-rules/)
