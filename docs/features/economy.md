@@ -3,95 +3,117 @@ title: Economy
 description: Shared cross-plot economy, plot bank, and in-game trading
 ---
 
-The **Economy module** provides a network-wide currency and trading system for DecentHousing. It powers player commerce, buying and selling on plots, and plot bank earnings across your entire server network.
-
----
+The **Economy** module provides network-wide currencies, player trading, and per-plot **Plot Banks** synchronized across your entire server network.
 
 ## Key Features
 
-- **Shared Balances:** Player balances are synchronized globally across all plots and servers in real time. Players keep their money wherever they travel on your network.
-- **Buying & Selling on Plots:** Enable players and plot owners to create shops, sell custom items, trade, or charge fees for plot activities.
-- **Plot Bank:** Every plot has its own dedicated bank account. Money spent by visitors on a plot (such as through shops or interactive features) goes directly into the plot bank for the owner to withdraw.
-- **Actions & Conditions:** Plot owners can set up interactive plot elements (such as NPC dialogues, buttons, or region portals), attach prices, and verify player balances before triggering actions.
-
----
+- **Multiple Currencies:** Create custom currencies (e.g. Coins, Tokens) with custom formatting, reward rates, and a default currency.
+- **Shared Balances:** Player balances sync globally across all lobby and plot servers in real time.
+- **Buying & Selling on Plots:** Supports plot shops, custom items, and paid plot interactions.
+- **Plot Bank:** Dedicated bank account per plot for visitor revenue, passive income, and owner deposits/withdrawals.
+- **Actions & Conditions:** Connects currency payouts and bank checks directly to interactive plot mechanics.
 
 ## How It Works
 
+### The Housing Economy Principle
+
+DecentHousing uses a **closed-loop economy**—plot owners cannot spawn money out of thin air. Every payout on a plot must be backed by real funds in its **Plot Bank**:
+
+1. **Earning into the Plot Bank:** Plots earn currency via passive income (`--bankRewardBase`), visitor purchases in shops/features, or direct deposits from the owner.
+2. **Reinvesting or Withdrawing:** Owners (or members with `PLOT_BANK`) can withdraw earnings to their personal balance to spend across the network, or reinvest them into visitor rewards and minigames.
+3. **Network-Wide Value:** Because currency is conserved and synced across all servers, money earned on one plot holds value everywhere.
+
+### Actions & Conditions
+
+Integrates directly with plot [Actions & Conditions](actions-and-conditions.md) for player-funded minigames, parkour prizes, and NPCs:
+
+- **Economy Action:** Transfers currency **from the Plot Bank to the player** who triggers the action (fails safely if the bank lacks funds).
+- **Bank Balance Condition:** Checks that the **Plot Bank** holds at least a required amount before allowing an action to run.
+
 ### Buying & Selling with Features
 
-The Economy module works hand-in-hand with additional [Features](feature.md) (such as player shops or custom interactive plot mechanics):
+Works together with [Features (Addons)](feature.md) (such as player shops and marketplace perks):
 
-- **Set Custom Prices:** Easily set purchase prices on items, blocks, and plot perks using the [Price Convention](../other/config-conventions/price.md).
-- **Plot Owner Setup (Actions & Conditions):** Plot owners can configure actions and conditions directly on their plot's interactive elements—such as charging entry fees, selling items on click, or rewarding players with currency upon completing challenges or parkour checkpoints.
-- **Balance Verification:** Conditions allow plot owners to check whether a visitor has enough money—or if the plot bank has sufficient funds—before executing an action or granting access.
+- **Custom Prices:** Set prices on items, blocks, and perks using the [Price Convention](../other/config-conventions/price.md).
+- **Visitor Revenue:** Money spent by visitors on a plot goes directly into its Plot Bank.
 
 ### The Plot Bank
 
-Every plot comes equipped with a shared treasury called the **Plot Bank**:
+Every plot includes its own shared **Plot Bank**:
 
-- **Visitor Revenue:** When other players make purchases or pay fees on a plot, those funds automatically deposit into the plot's bank account.
-- **Managing Funds:** Plot owners and trusted members (with the `PLOT_BANK` role permission) can open the bank directly from [`/plot menu`](../commands/plot/menu.md) to view the balance, deposit personal funds, or withdraw accumulated earnings.
-- **Automatic Rewards:** Plots can also generate passive income or vote rewards directly into the bank when visitors support the plot.
-
----
+- **Visitor Revenue & Passive Income:** Automatically collects visitor spending and periodic bank rewards (`--bankRewardBase`).
+- **Managing Funds:** Owners and members with `PLOT_BANK` can view balances, deposit funds to finance rewards, or withdraw earnings in [`/plot menu`](../commands/plot/menu.md).
 
 ## Configuration
 
-Global settings for the economy module are located in `config.global.yml` under the `economy-config:` section:
+### Creating & Managing Currencies
+
+Currencies are created and edited dynamically via [`/housing admin economy`](../commands/housing/admin/economy.md) without server restarts:
+
+```
+/housing admin economy create coins Coins --format "{{value}} {{name}}" --bankRewardBase 1.0 --isDefault true
+```
+
+Available options (`create` / `update`):
+
+- `--name <name>` — Display name *(positional in `create`)*.
+- `--format <format>` — Balance format using `{{value}}` and `{{name}}` (e.g. `{{value}} {{name}}`, `${{value}}`).
+- `--hidden <true|false>` — Hide currency from standard displays.
+- `--bankRewardBase <base>` — Base passive income rate for active plots' Plot Banks.
+- `--timeRewardRange <range>` — Playtime reward range.
+- `--voteRewardRange <range>` — Vote reward range.
+- `--isDefault <true|false>` — Set as the default network currency.
+- `--provider <provider>` — External economy provider.
+
+### Global & Vault Settings
+
+Configured in `config.global.yml` ([Global Configuration](../installation/configuration.md#changing-global-files)):
 
 ```yaml
-# Economy configuration in config.global.yml
 economy-config:
-  # Enable to register Housing as your server's primary Vault provider
+  # Register the default Housing currency as the server's Vault provider.
   register-default-in-vault: false
 ```
 
-- **Managing & Editing Currencies:** Creating, updating, and customizing currencies (such as changing display formats, names, reward rates, or setting the default currency) is done directly using the [`/housing admin economy`](../commands/housing/admin/economy.md) command (`create`, `update`, `info`). Changes apply instantly across the network without requiring server restarts.
-- **Vault Integration:** DecentHousing seamlessly integrates with [Vault](https://www.spigotmc.org/resources/vault.34315/), allowing external plugins (like chest shops or auction houses) to hook into Housing currencies.
-
-For more details on editing global files, see the [Configuration Guide](../installation/configuration.md#changing-global-files).
-
----
+Enabling Vault integration lets external plugins hook into Housing currencies via [Vault](https://www.spigotmc.org/resources/vault.34315/).
 
 ## Commands
 
 ### Player Commands
 
-| Command | Description |
-|:---|:---|
-| [`/housing balance [user]`](../commands/housing/balance.md) | Check your own or another player's balance. |
-| [`/housing pay <user> <amount>`](../commands/housing/pay.md) | Send money to another player. |
-| [`/plot menu`](../commands/plot/menu.md) | Open the plot panel to access the Plot Bank. |
+- [`/housing balance [user]`](../commands/housing/balance.md) - Check your own or another player's balance.
+- [`/housing pay <user> <amount>`](../commands/housing/pay.md) - Send money to another player.
+- [`/plot menu`](../commands/plot/menu.md) - Open the Plot Bank from the Plot Panel.
 
-### Administrator Commands
+### Admin Commands
 
-| Command | Description |
-|:---|:---|
-| [`/housing admin economy list`](../commands/housing/admin/economy.md) | List all registered currencies on the network. |
-| [`/housing admin economy give <user> <amount>`](../commands/housing/admin/economy.md) | Add money to a player's balance. |
-| [`/housing admin economy take <user> <amount>`](../commands/housing/admin/economy.md) | Deduct money from a player's balance. |
-| [`/housing admin economy create <id> <name> [flags]`](../commands/housing/admin/economy.md) | Create a new currency. |
+- [`/housing admin economy list`](../commands/housing/admin/economy.md) - List all currencies.
+- [`/housing admin economy info <economy>`](../commands/housing/admin/economy.md) - View currency settings.
+- [`/housing admin economy create <id> <name> [options]`](../commands/housing/admin/economy.md) - Create a currency.
+- [`/housing admin economy update <economy> [options]`](../commands/housing/admin/economy.md) - Update a currency.
+- [`/housing admin economy give <user> <amount> [economy]`](../commands/housing/admin/economy.md) - Give currency to a player.
+- [`/housing admin economy take <user> <amount> [economy]`](../commands/housing/admin/economy.md) - Take currency from a player.
 
-For the complete command syntax and available flags, see the [`/housing admin economy`](../commands/housing/admin/economy.md) command reference.
+## Placeholders
 
----
+- **Player Balances:** `%housing_default_currency_balance%` (`_formatted`, `_raw`), `%housing_balance_<economyId>%` (`_formatted_`, `_raw_`).
+- **Plot Bank:** `%plot_bank_balance_<economyId>%` (`_raw_`), `%plot_bank_addition_<economyId>%` (`_raw_`), `%plot_bank_has_funds_<economyId>%`, `%plot_bank_economies_count%`, `%plot_bank_total_withdrawn_<economyId>%`.
+
+See [Placeholders](../placeholders/index.md#economy--bank) for full details and example outputs.
 
 ## Permissions
 
-- `housing.command.balance` - Allows checking balances with [`/housing balance`](../commands/housing/balance.md).
-- `housing.command.pay` - Allows sending money with [`/housing pay`](../commands/housing/pay.md).
-- `PLOT_BANK` - Plot role permission required to access and manage the Plot Bank in [`/plot menu`](../commands/plot/menu.md).
-
----
+- **Player:** `housing.command.balance`, `housing.command.pay`
+- **Plot Role:** `PLOT_BANK` *(access and manage the Plot Bank in `/plot menu`)*
+- **Admin:** `housing.command.admin.economy.list`, `info`, `create`, `update`, `give`, `take`
 
 ## References
 
-- [`/housing admin economy`](../commands/housing/admin/economy.md) - Admin economy management commands.
-- [`/housing balance`](../commands/housing/balance.md) - Player balance command.
-- [`/housing pay`](../commands/housing/pay.md) - Player transfer command.
-- [`/plot menu`](../commands/plot/menu.md) - Access the Plot Bank interface.
-- [Features (Addons)](feature.md) - Overview of additional plot modules and marketplace features.
-- [Actions Convention](../other/config-conventions/action.md) - Automating commands and interactive logic.
-- [Price Convention](../other/config-conventions/price.md) - Standard pricing structure for items and perks.
-- [Plot Roles & Permissions](plot/roles-and-permissions.md) - Plot role permissions including `PLOT_BANK`.
+- [Actions & Conditions](actions-and-conditions.md)
+- [`/housing admin economy`](../commands/housing/admin/economy.md)
+- [`/housing balance`](../commands/housing/balance.md) / [`/housing pay`](../commands/housing/pay.md)
+- [`/plot menu`](../commands/plot/menu.md)
+- [Features (Addons)](feature.md)
+- [Price Convention](../other/config-conventions/price.md)
+- [Roles & Permissions](plot/roles-and-permissions.md)
+- [Placeholders](../placeholders/index.md#economy--bank)
