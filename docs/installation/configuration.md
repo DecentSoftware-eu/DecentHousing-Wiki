@@ -28,6 +28,11 @@ cd chart/
 
 Also **restart all your (lobby) servers where you have housing plugin installed**, to apply the changes there as well.
 
+/// note | Reloading configuration files without restarting servers
+You may also see [/housing admin reload](../commands/housing/admin/reload.md) command reference for
+reloading configuration files without restarting servers.
+///
+
 ## Changing housing-server-template files
 
 After changing the plot server template, you need to restart the plot servers to apply the changes.

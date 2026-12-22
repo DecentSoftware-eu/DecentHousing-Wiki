@@ -14,7 +14,7 @@ The `admin reload` subcommand allows administrators to reload system components 
 ## Subcommands
 
 ### `lang`
-Reloads language files and message configurations from the storage source across all servers connected to the network.
+Reloads language files (housing-lang) and message configurations from the storage source across all servers connected to the network.
 
 ## Permissions
 

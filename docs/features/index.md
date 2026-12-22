@@ -5,8 +5,10 @@ description: Overview of core features
 
 Welcome to the DecentHousing Features guide.
 
-/// note | How to Apply Changes
+/// note | May be handy
 Learn how to edit configuration files and apply feature changes in the [Configuration Guide](../installation/configuration.md).
+
+View different ways to use features in the [Guides](../guides/index.md) section.
 ///
 
 ---

@@ -89,6 +89,10 @@ settings:
 
 *1) A [price configuration](../other/config-conventions/price.md) convention*
 
+## Commands
+
+- [`/plot admin feature activate <feature>`](../commands/plot/admin/feature.md) - Force activates a feature on the plot.
+
 ## References
 
 - [Plot](plot/index.md) - A plot that may have the feature activated.
