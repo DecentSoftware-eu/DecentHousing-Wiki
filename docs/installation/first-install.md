@@ -10,7 +10,7 @@ description: First steps in installing and deploying DecentHousing
 
 Before you can use DecentHousing, ensure you have the following:
 
-- At least one **dedicated Linux server** with a min. of **16GB RAM** and **8-CPU cores**.
+- At least one **dedicated Linux server** with a min. of **16GB RAM** and **6-CPU cores**.
 - **Docker** v29.6.1+ ([Installation Guide](https://docs.docker.com/engine/install/))
 - **Kubernetes** v1.28+ (Installation down below)
 - **Helm** v3.17+ (Installation down below)
