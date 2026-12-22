@@ -178,6 +178,7 @@ Each filter declared under `container.filters` can be configured with the follow
 - [`/housing browse`](../commands/housing/browse.md) - Command reference for opening the plot browser.
 - [`/housing search`](../commands/housing/search.md) - Command reference for searching plots directly.
 - [`/housing visit`](../commands/housing/visit.md) - Command reference for browsing plots of a specific player.
+- [Search](search.md) - Searching for plots and players across the network.
 - [Tag](tag.md) - Categorizing plots for browser filtering and channels.
 - [Plot](plot/index.md) - Overview of plots and plot management.
 - [Global Configuration](../installation/configuration.md#changing-global-files) - Guide to editing global configuration files.

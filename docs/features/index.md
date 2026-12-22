@@ -29,6 +29,12 @@ View different ways to use features in the [Guides](../guides/index.md) section.
 
     Interactive menu to explore, search, and jump to plots across the network.
 
+- :material-magnify: [**Search**](search.md)
+
+    ---
+
+    Search for plots and players across the network by name or nickname.
+
 - :material-account-cog: [**User Limits**](user/plot-limit.md)
 
     ---
