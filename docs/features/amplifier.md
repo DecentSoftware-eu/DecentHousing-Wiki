@@ -5,6 +5,8 @@ description: Timed plot boosters that unlock temporary perks
 
 An **Amplifier** (also shown as an **Upgrade** in-game) is a temporary boost applied to a plot that unlocks a perk for a limited duration.
 
+![Amplifiers Menu](../assets/images/features/amplifier/menu.png)
+
 Amplifiers are commonly used for store boosters, vote rewards, and lobby crates. When active, eligible players on the plot can use the unlocked perk until the timer expires. Active boosts and remaining time can be viewed in [`/plot menu`](../commands/plot/menu.md) (requires the `PLOT_PANEL` plot permission).
 
 ## Available Amplifiers
